@@ -15,6 +15,7 @@ export interface Publication {
   doi?: string;
   citation?: string;
   featured?: boolean;
+  showMetrics?: boolean;
   researchSlugs: readonly string[];
   links: readonly ContentLink[];
 }
