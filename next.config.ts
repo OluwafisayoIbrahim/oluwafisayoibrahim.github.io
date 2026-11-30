@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     agentFeedback: true,
+    agentUpgrade: "security",
   },
   // GitHub Pages serves static files and cannot run Partial Prerendering.
   cacheComponents: false,
