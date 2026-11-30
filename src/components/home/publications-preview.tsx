@@ -20,9 +20,18 @@ export function PublicationsPreview({
         </h2>
         <div className="research-list">
           {publications.map((publication) => (
-            <div className="publication-with-metrics" key={publication.id}>
+            <div
+              className={
+                publication.showMetrics && publication.doi
+                  ? "publication-with-metrics"
+                  : undefined
+              }
+              key={publication.id}
+            >
               <PublicationItem publication={publication} />
-              {publication.doi && <PlumxMetrics doi={publication.doi} />}
+              {publication.showMetrics && publication.doi && (
+                <PlumxMetrics doi={publication.doi} />
+              )}
             </div>
           ))}
         </div>
