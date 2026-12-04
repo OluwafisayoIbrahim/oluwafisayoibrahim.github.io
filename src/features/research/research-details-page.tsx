@@ -4,21 +4,26 @@ import { ResearchFigure } from "@/components/research/research-figure";
 import { ProjectTools } from "@/components/projects/project-tools";
 import type { Publication } from "@/types/publication";
 import type { ResearchProject } from "@/types/research";
+import type { ReactNode } from "react";
 
 export interface ResearchDetailsPageProps {
   research: ResearchProject;
   publications: readonly Publication[];
+  children?: ReactNode;
+  wideFigure?: boolean;
 }
 export function ResearchDetailsPage({
   research,
   publications,
+  children,
+  wideFigure = false,
 }: ResearchDetailsPageProps) {
   return (
     <article className="page-container research-detail">
       <Link className="editorial-link" href="/#selected-research">
         ← Selected research
       </Link>
-      <div className={`research-detail-intro${research.figure ? " has-figure" : ""}`}>
+      <div className={`research-detail-intro${research.figure ? " has-figure" : ""}${wideFigure ? " has-wide-figure" : ""}`}>
       <header className="research-detail-header">
         <p className="editorial-label">{research.topics.join(" / ")}</p>
         <h1>{research.title}</h1>
@@ -27,7 +32,7 @@ export function ResearchDetailsPage({
       {research.figure && <ResearchFigure image={research.figure} />}
       </div>
       <div className="research-detail-body">
-        {research.sections.map((section, index) => (
+        {children ?? research.sections.map((section, index) => (
           <section
             key={section.id}
             aria-labelledby={section.id}
@@ -50,19 +55,18 @@ export function ResearchDetailsPage({
         ))}
         {publications.length > 0 && (
           <section className="research-detail-publication">
-            <h2>Related preprint</h2>
+            <h2>{publications.length === 1 ? "Related preprint" : "Related preprints"}</h2>
             {publications.map((publication) => (
               <p key={publication.id}>
                 <a
                   className="editorial-link"
-                  href="https://doi.org/10.2139/ssrn.4771898"
+                  href={publication.doi ? `https://doi.org/${publication.doi}` : publication.links[0]?.href}
                 >
-                  Forecasting Solar Power Generation using Artificial Neural
-                  Networks ↗
+                  {publication.title} <span aria-hidden="true">↗</span>
                 </a>
                 <br />
                 <span className="research-detail-note">
-                  SSRN preprint · 2024 · DOI: 10.2139/ssrn.4771898
+                  {[publication.venue, publication.year, publication.doi && `DOI: ${publication.doi}`].filter(Boolean).join(" · ")}
                 </span>
               </p>
             ))}

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { researchProjects } from "@/content/research";
 import { publications } from "@/content/publications";
 import { ResearchDetailsPage } from "@/features/research/research-details-page";
+import { BugRetrievalCaseStudy } from "@/features/research/bug-retrieval-case-study";
 import { createStaticParams, EMPTY_CONTENT_SLUG } from "@/lib/static-params";
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -32,6 +33,8 @@ export default async function Page({
   const { slug } = await params;
   const research = researchProjects.find((item) => item.slug === slug);
   if (slug === EMPTY_CONTENT_SLUG || !research) notFound();
+
+  if (slug === "duplicate-bug-report-retrieval") return <BugRetrievalCaseStudy research={research} />;
 
   const relatedPublications = publications.filter((publication) =>
     research.publicationIds.includes(publication.id),

@@ -1724,6 +1724,8 @@
 .research-detail-intro.has-figure { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); padding-block: 3rem; }
 .research-detail-intro.has-figure .research-detail-header { padding-block: 0; }
 .research-detail-intro.has-figure h1 { font-size: clamp(2.4rem, 4vw, 3.5rem); }
+.research-detail-intro.has-figure.has-wide-figure { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+.research-detail-intro.has-wide-figure .research-figure { width: 100%; }
 @media (max-width: 800px) {
  .research-detail-intro.has-figure { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; padding-block: 2rem; }
 }
