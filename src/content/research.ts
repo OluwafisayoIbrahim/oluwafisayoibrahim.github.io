@@ -242,52 +242,36 @@ export const researchProjects: readonly ResearchProject[] = [
         href: "https://solar-power-prediction-python.streamlit.app/",
       },
     ],
-    publicationIds: [],
+    publicationIds: ["python-reimplementation"],
     featured: true,
     results: [],
     tracks: [],
   },
   {
     slug: "duplicate-bug-report-retrieval",
-    figure: { src: "/images/research/bug-report-datasets.png", alt: "Histogram comparing issue text lengths in IssueDupesLite and Eclipse Platform", caption: "Dataset exploration · issue text lengths in IssueDupesLite and Eclipse Platform." },
-    title: "Duplicate Bug Report Detection",
+    figure: {
+      src: "/images/research/duplicate-retrieval-flow.svg",
+      aspectRatio: "50 / 11",
+      alt: "Left-to-right research workflow: prepare reports, split by time, fit models, compare retrieval methods, evaluate frozen rankings, and audit uncertainty and relevance sensitivity.",
+      caption: "Chronological research workflow. The small retrieval example is illustrative.",
+    },
+    title: "Duplicate Bug Report Detection Using NLP and Transformer Models",
     summary:
-      "An ongoing NLP project that ranks earlier bug reports by relevance, helping developers find reports that may describe the same underlying issue.",
-    topics: ["Work in progress", "NLP", "Software engineering"],
+      "An NLP research project comparing TF-IDF and fine-tuned transformer models to help developers find earlier reports of the same software bug.",
+    topics: [
+      "Independent research",
+      "NLP",
+      "Information Retrieval",
+    ],
     tools: [
       "Python",
-      "Jupyter Notebook",
+      "PyTorch",
+      "Sentence Transformers",
+      "scikit-learn",
       "TF-IDF",
-      "Sentence-BERT",
-      "Cosine similarity",
+      "MiniLM",
     ],
-    sections: [
-      {
-        id: "bug-problem",
-        title: "Finding the same bug in different words",
-        paragraphs: [
-          "Different users can report the same failure with different titles, descriptions and levels of detail. Searching only for an exact phrase can miss a useful earlier report. This project treats duplicate detection as a retrieval problem: given a report, produce a ranked list of earlier candidates for a developer to review.",
-          "The aim is to support investigation rather than automatically close reports. A high-ranked candidate can provide earlier discussion, reproduction steps or an existing resolution, but a developer still needs to decide whether the underlying issue is the same.",
-        ],
-      },
-      {
-        id: "bug-method",
-        title: "From report text to ranked candidates",
-        paragraphs: [
-          "The work includes data preparation for Eclipse Platform reports and the IssueDupesLite dataset. Report text and duplicate relationships are prepared for retrieval experiments, with exploratory notebooks used to inspect the data before comparing approaches.",
-          "A TF-IDF baseline represents reports through weighted terms, giving more emphasis to distinctive words than to common ones. Cosine similarity ranks candidate reports by the similarity of these representations.",
-          "The current Sentence-BERT baseline uses sentence-transformers/all-MiniLM-L6-v2. These experiments represent report text as dense vectors, making it possible to compare reports whose meanings are similar even when their wording differs. The repository also contains training-data preparation and fine-tuning notebooks for investigating how task-specific examples affect retrieval.",
-        ],
-      },
-      {
-        id: "bug-evaluation",
-        title: "Assessing retrieval quality",
-        paragraphs: [
-          "Recall@1, Recall@5 and Recall@10 measure how often a known duplicate is retrieved near the top of the list. Mean reciprocal rank (MRR) additionally rewards methods that place the first relevant result earlier. These measures reflect the number of candidates a developer may need to inspect.",
-          "Baseline and training experiments are recorded in the project notebooks and result files. The investigation is ongoing; these experiments are not a claim of a finished production system or a universally best duplicate-detection method.",
-        ],
-      },
-    ],
+    sections: [],
     links: [
       {
         label: "GitHub",

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="330" viewBox="0 0 1500 330" fill="none"><title>Duplicate bug report research process</title><desc>A single left-to-right research process: prepare reports, split chronologically, fit lexical and transformer models, compare fusion and entity reranking, evaluate frozen rankings using Hit at K and MRR, and audit uncertainty and relevance sensitivity. The short query demonstration is illustrative.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="m0 0 7 4-7 4Z" fill="#505563"/></marker></defs><rect width="1500" height="330" fill="white"/><g font-family="Segoe UI, Inter, Arial, sans-serif">
+<rect x="25" y="83" width="215" height="130" rx="18" stroke="#505563" stroke-width="1.5" fill="white"/>
+<text x="132.5" y="124" text-anchor="middle" font-size="24" fill="#414655">Prepare reports</text>
+<text x="132.5" y="158" text-anchor="middle" font-size="19" fill="#747b87">Clean text</text>
+<text x="132.5" y="185" text-anchor="middle" font-size="19" fill="#747b87">Build duplicate links</text>
+<path d="M240 148h27" stroke="#505563" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="272" y="83" width="215" height="130" rx="18" stroke="#505563" stroke-width="1.5" fill="white"/>
+<text x="379.5" y="124" text-anchor="middle" font-size="24" fill="#414655">Split by time</text>
+<text x="379.5" y="158" text-anchor="middle" font-size="19" fill="#747b87">Development / test</text>
+<text x="379.5" y="185" text-anchor="middle" font-size="19" fill="#747b87">Earlier candidates only</text>
+<path d="M487 148h27" stroke="#505563" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="519" y="83" width="215" height="130" rx="18" stroke="#505563" stroke-width="1.5" fill="white"/>
+<text x="626.5" y="124" text-anchor="middle" font-size="24" fill="#414655">Fit models</text>
+<text x="626.5" y="158" text-anchor="middle" font-size="19" fill="#747b87">TF-IDF vocabulary</text>
+<text x="626.5" y="185" text-anchor="middle" font-size="19" fill="#747b87">Fine-tuned MiniLM</text>
+<path d="M734 148h27" stroke="#505563" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="766" y="83" width="215" height="130" rx="18" stroke="#505563" stroke-width="1.5" fill="white"/>
+<text x="873.5" y="124" text-anchor="middle" font-size="24" fill="#414655">Compare methods</text>
+<text x="873.5" y="158" text-anchor="middle" font-size="19" fill="#747b87">Weighted rank fusion</text>
+<text x="873.5" y="185" text-anchor="middle" font-size="19" fill="#747b87">Optional entity reranking</text>
+<path d="M981 148h27" stroke="#505563" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1013" y="83" width="215" height="130" rx="18" stroke="#505563" stroke-width="1.5" fill="white"/>
+<text x="1120.5" y="124" text-anchor="middle" font-size="24" fill="#414655">Evaluate rankings</text>
+<text x="1120.5" y="158" text-anchor="middle" font-size="19" fill="#747b87">Frozen settings</text>
+<text x="1120.5" y="185" text-anchor="middle" font-size="19" fill="#747b87">Hit@K + MRR</text>
+<path d="M1228 148h27" stroke="#505563" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1260" y="83" width="215" height="130" rx="18" stroke="#505563" stroke-width="1.5" fill="white"/>
+<text x="1367.5" y="124" text-anchor="middle" font-size="24" fill="#414655">Audit findings</text>
+<text x="1367.5" y="158" text-anchor="middle" font-size="19" fill="#747b87">Group bootstrap</text>
+<text x="1367.5" y="185" text-anchor="middle" font-size="19" fill="#747b87">Relevance sensitivity</text>
+<text x="750" y="276" text-anchor="middle" font-size="21" fill="#747b87">Illustrative retrieval: editor freezes &#8594; earlier report: UI hangs</text></g></svg>
