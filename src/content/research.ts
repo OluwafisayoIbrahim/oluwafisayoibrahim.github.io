@@ -1,4 +1,5 @@
 import type { ResearchInterest, ResearchProject } from "@/types/research";
+import duplicateRetrievalFlow from "../../public/images/research/duplicate-retrieval-flow.svg";
 
 export const researchInterests: readonly ResearchInterest[] = [
   {
@@ -250,10 +251,10 @@ export const researchProjects: readonly ResearchProject[] = [
   {
     slug: "duplicate-bug-report-retrieval",
     figure: {
-      src: "/images/research/duplicate-retrieval-flow.svg",
-      aspectRatio: "50 / 11",
-      alt: "Left-to-right research workflow: prepare reports, split by time, fit models, compare retrieval methods, evaluate frozen rankings, and audit uncertainty and relevance sensitivity.",
-      caption: "Chronological research workflow. The small retrieval example is illustrative.",
+      src: duplicateRetrievalFlow.src,
+      aspectRatio: "25 / 17",
+      alt: "Research workflow above an illustrated example: a new bug report is compared with historical reports using lexical and semantic retrieval, then ranked for developer review. A timeline shows chronological development and test periods.",
+      caption: "Research workflow, illustrated retrieval, and chronological evaluation.",
     },
     title: "Duplicate Bug Report Detection Using NLP and Transformer Models",
     summary:

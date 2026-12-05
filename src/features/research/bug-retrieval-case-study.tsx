@@ -96,7 +96,7 @@ export function BugRetrievalCaseStudy({
   research: ResearchProject;
 }) {
   return (
-    <ResearchDetailsPage research={research} publications={[]} wideFigure>
+    <ResearchDetailsPage research={research} publications={[]}>
       <Section number="01" id="bug-overview" title="Research overview">
         <p>
           Different users can describe the same failure through different
