@@ -29,8 +29,13 @@ export function ResearchDetailsPage({
         <h1>{research.title}</h1>
         <p className="research-detail-summary">{research.summary}</p>
       </header>
-      {research.figure && <ResearchFigure image={research.figure} />}
+      {research.figure && !wideFigure && <ResearchFigure image={research.figure} />}
       </div>
+      {research.figure && wideFigure && (
+        <div style={{ width: "100%", marginBottom: "3rem" }}>
+          <ResearchFigure image={research.figure} sizes="(max-width: 1200px) 100vw, 1200px" />
+        </div>
+      )}
       <div className="research-detail-body">
         {children ?? research.sections.map((section, index) => (
           <section
