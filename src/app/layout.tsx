@@ -1,7 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Newsreader, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 
 import "./globals.css";
+
+const analyticsToken = "7cd80e4601cf485290d855a58cef30c2";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -102,6 +105,16 @@ export default function RootLayout({
         ].join(" ")}
       >
         {children}
+        {process.env.NODE_ENV === "production" && (
+          <Script
+            id="cloudflare-web-analytics"
+            type="module"
+            crossOrigin="anonymous"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            strategy="afterInteractive"
+            data-cf-beacon={JSON.stringify({ token: analyticsToken })}
+          />
+        )}
       </body>
     </html>
   );
