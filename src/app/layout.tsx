@@ -4,7 +4,7 @@ import Script from "next/script";
 
 import "./globals.css";
 
-const analyticsToken = "7cd80e4601cf485290d855a58cef30c2";
+const analyticsToken = process.env.CLOUDFLARE_WEB_ANALYTICS_TOKEN?.trim();
 
 const inter = Inter({
   subsets: ["latin"],
@@ -105,7 +105,7 @@ export default function RootLayout({
         ].join(" ")}
       >
         {children}
-        {process.env.NODE_ENV === "production" && (
+        {process.env.NODE_ENV === "production" && analyticsToken && (
           <Script
             id="cloudflare-web-analytics"
             type="module"
