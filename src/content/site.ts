@@ -1,7 +1,6 @@
 import type { AboutContent, SiteInformation } from "@/types/site";
 import type { VisitorWidgetContent } from "@/types/visitor";
 
-// These identity fields already exist in the preserved root layout metadata.
 export const siteInformation: SiteInformation = {
   name: "Oluwafisayo Ibrahim",
   description:

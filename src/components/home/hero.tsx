@@ -94,6 +94,7 @@ export function Hero() {
             <Image
               alt={siteInformation.profileImage.alt}
               src={siteInformation.profileImage.src}
+              loading="eager"
               fill
               sizes="(max-width: 301px) calc(100vw - 40px), 261px"
               className="home-hero-image"
