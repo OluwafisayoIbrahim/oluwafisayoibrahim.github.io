@@ -1,4 +1,5 @@
 import { NamePronunciation } from "@/components/about/name-pronunciation";
+import { BasketballInlineMotion } from "./basketball-inline-motion";
 
 const interests = [
   {
@@ -55,7 +56,11 @@ export function AboutPage() {
               {interest.title}
             </h3>
             <div>
-              <p>{interest.text}</p>
+              {interest.id === "basketball" ? (
+                <BasketballInlineMotion />
+              ) : (
+                <p>{interest.text}</p>
+              )}
             </div>
           </article>
         ))}
