@@ -18,6 +18,10 @@ export const researchInterests: readonly ResearchInterest[] = [
 export const researchProjects: readonly ResearchProject[] = [
   {
     slug: "solar-ann-matlab",
+    thumbnail: {
+      src: "/images/research/solar-ann-network.svg",
+      alt: "Irradiance, temperature, humidity, current and voltage feed ten hidden neurons to estimate panel power.",
+    },
     figure: {
       src: "/images/research/matlab-network-horizontal.png",
       alt: "MATLAB network diagram arranged from left to right: six inputs, ten hidden neurons, and one output",
@@ -41,7 +45,7 @@ export const researchProjects: readonly ResearchProject[] = [
         title: "Measuring solar-panel performance",
         paragraphs: [
           "Solar-panel output varies as sunlight and operating conditions change. This study investigated how an artificial neural network could model the relationship between those measurements and electrical power output.",
-          "The dataset was collected at Olabisi Onabanjo University over 21 days. Nine readings were taken each day between 8 am and 4 pm, giving 189 observations. Measurements included solar irradiance, temperature, humidity, current, voltage and power. Pyranometers and multimeters were used alongside the solar panels to record the physical and electrical conditions.",
+          "The dataset was collected at Olabisi Onabanjo University over 20 days. Nine readings were taken each day between 8 am and 4 pm, giving 189 observations. Measurements included solar irradiance, temperature, humidity, current, voltage and power. Pyranometers and multimeters were used alongside the solar panels to record the physical and electrical conditions.",
         ],
       },
       {
@@ -81,6 +85,10 @@ export const researchProjects: readonly ResearchProject[] = [
   },
   {
     slug: "solar-python-reevaluation",
+    thumbnail: {
+      src: "/images/research/solar-python-scatter.svg",
+      alt: "Weather-only predictions from the tuned scikit-learn network scatter around the line of perfect agreement for 180 held-out readings.",
+    },
     comparison: {
   "sectionId": "python-results",
   "csvHref": "https://github.com/OluwafisayoIbrahim/solar-power-prediction-python/blob/cfc51840ac5bce1454d9b924c6eec65935deb877/results/comparison/comparison.csv",
@@ -250,6 +258,10 @@ export const researchProjects: readonly ResearchProject[] = [
   },
   {
     slug: "duplicate-bug-report-retrieval",
+    thumbnail: {
+      src: "/images/research/bug-report-matches.svg",
+      alt: "Example search for “Editor freezes” ranks “Editor stops responding” above two less relevant reports.",
+    },
     figure: {
       src: duplicateRetrievalFlow.src,
       aspectRatio: "25 / 17",

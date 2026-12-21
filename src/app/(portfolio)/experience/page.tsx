@@ -20,7 +20,7 @@ export default function ExperiencePage() {
           Engineering in practice
         </h1>
         <p className="home-section-intro">
-          I work across software products, electric vehicles, and industrial
+          My experience spans software development, electric vehicles, and industrial
           electrical systems. These roles connect the interfaces people use to
           the services and equipment behind them, and inform my interest in
           software reliability, maintainability, and practical engineering

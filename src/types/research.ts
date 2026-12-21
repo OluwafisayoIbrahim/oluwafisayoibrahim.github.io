@@ -38,6 +38,7 @@ export interface ResearchProject {
   topics: readonly string[];
   tools: readonly string[];
   featured?: boolean;
+  thumbnail?: ImageAsset;
   figure?: ImageAsset;
   comparison?: ResearchComparison;
   sections: readonly ContentSection[];
