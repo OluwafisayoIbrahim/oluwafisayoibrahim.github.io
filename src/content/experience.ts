@@ -18,7 +18,7 @@ export const professionalRoles: readonly ProfessionalRole[] = [
     title: "Software Engineer",
     period: "2024 – Present",
     responsibilities: [
-      "Xanadu Digital Solutions is the software-solutions subsidiary of Metropolitan Electric Limited, and both roles are part of my work within the same group at the same location. At Xanadu, I work on the parts of web and mobile products that people interact with: the screens they navigate, the information they rely on, and the steps they take to complete a task. The products span workplace learning, electric mobility, and charging payments, so the workflows range from following a course to managing a trip or monitoring a charging session.",
+      "After completing my electrical engineering contract at Metropolitan Electric Limited, I joined its software subsidiary, Xanadu Digital Solutions, as a software engineer. I build web and mobile interfaces that help people follow a course, manage a trip, or monitor and pay for an electric vehicle charging session.",
       "I collaborate with designers and backend engineers to turn product requirements into usable interfaces. The work covers loading and error states, role-based permissions, and changing live information, alongside debugging, reusable components, code reviews, and delivery workflows.",
     ],
     projects: [
@@ -43,11 +43,11 @@ export const professionalRoles: readonly ProfessionalRole[] = [
     id: "metropolitan-electric",
     employer: "Metropolitan Electric Limited",
     title: "Electrical Engineer",
-    period: "2024 – Present",
+    period: "2024 · Contract",
     location: "Nigeria",
     responsibilities: [
-      "Alongside my role at Xanadu, I work with its parent company, Metropolitan Electric Limited, on the physical systems behind electric mobility. An electric vehicle depends on its motor, controller, battery, and charging equipment working together; maintenance and testing involve understanding those connections as well as the individual components.",
-      "My work covers electric-vehicle architecture and maintenance, motor and controller systems, battery management, and AC/DC charging infrastructure. It complements my software work by keeping performance, equipment behaviour, and safety in view alongside the information presented in an application.",
+      "In 2024, I worked on a contract at Metropolitan Electric Limited, testing and maintaining electric vehicles. My work covered motors and controllers, battery management systems, and AC and DC charging infrastructure.",
+      "Testing these systems together taught me how the vehicle and charging equipment interact. That experience now informs how I present charging progress and equipment status to drivers and operators in software.",
     ],
   },
   {

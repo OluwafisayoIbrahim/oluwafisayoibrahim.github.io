@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ResearchProject } from "@/types/research";
+import { ResearchImageViewer } from "./research-image-viewer";
 
 export function ResearchCard({ research }: { research: ResearchProject }) {
   return (
@@ -16,6 +18,17 @@ export function ResearchCard({ research }: { research: ResearchProject }) {
           Explore research <span aria-hidden="true">↗</span>
         </Link>
       </div>
+      {research.thumbnail && (
+        <ResearchImageViewer image={research.thumbnail} className="research-thumbnail">
+          <Image
+            src={research.thumbnail.src}
+            alt={research.thumbnail.alt}
+            width={720}
+            height={432}
+            unoptimized
+          />
+        </ResearchImageViewer>
+      )}
     </article>
   );
 }
