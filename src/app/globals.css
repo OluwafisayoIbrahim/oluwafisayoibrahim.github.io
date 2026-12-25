@@ -1917,13 +1917,14 @@ html:has(.research-viewer[open]) {
   .publication-plumprint { display: flex; justify-content: center; }
 }
 
-/* The About basketball illustration is scoped to its one inline text trigger. */
-.about-basketball-copy { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; align-items: center; gap: 1rem; }
-.about-basketball-copy p { margin: 0; }
-.about-basketball-trigger { display: inline; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: #91acd5; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; touch-action: manipulation; }
-.about-basketball-trigger:hover, .about-basketball-trigger:focus-visible { color: #3b72cc; text-decoration-color: currentColor; }
-.about-basketball-trigger:focus-visible { outline: 2px solid #3b72cc; outline-offset: 3px; border-radius: 2px; }
-.about-basketball-motion { width: 10rem; height: 5rem; opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity 180ms ease, transform 260ms cubic-bezier(.2, .7, .25, 1), visibility 0s linear 260ms; }
+/* Inline illustrations on the About page */
+:is(.about-basketball-copy, .about-chess-copy) { display: grid; grid-template-columns: minmax(0, 1fr) 10rem; align-items: center; gap: 1rem; }
+:is(.about-basketball-copy, .about-chess-copy) p { margin: 0; }
+:is(.about-basketball-trigger, .about-chess-trigger) { display: inline; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; text-decoration-color: #91acd5; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; touch-action: manipulation; }
+:is(.about-basketball-trigger, .about-chess-trigger):hover, :is(.about-basketball-trigger, .about-chess-trigger):focus-visible { color: #3b72cc; text-decoration-color: currentColor; }
+:is(.about-basketball-trigger, .about-chess-trigger):focus-visible { outline: 2px solid #3b72cc; outline-offset: 3px; border-radius: 2px; }
+.about-chess-motion, .about-basketball-motion { width: 10rem; height: 5rem; }
+.about-basketball-motion { opacity: 0; visibility: hidden; transform: translateX(-6px); transition: opacity 180ms ease, transform 260ms cubic-bezier(.2, .7, .25, 1), visibility 0s linear 260ms; }
 .about-basketball-motion--active { opacity: 1; visibility: visible; transform: translateX(0); transition-delay: 0s; }
 .about-basketball-art { display: block; width: 100%; height: 100%; overflow: visible; }
 .about-basketball-court { fill: none; stroke: #c7d3df; stroke-width: 1.2; }
@@ -1948,11 +1949,47 @@ html:has(.research-viewer[open]) {
 @keyframes about-basketball-shadow-follow { 0%, 100% { transform: scaleX(1); opacity: .5; } 55% { transform: scaleX(.42); opacity: .18; } 90% { transform: scaleX(.58); opacity: .28; } }
 @keyframes about-basketball-net-ripple { 0% { transform: scaleX(1) skewX(0); } 35% { transform: scaleX(1.2) skewX(-11deg); } 68% { transform: scaleX(.9) skewX(6deg); } 100% { transform: scaleX(1) skewX(0); } }
 @keyframes about-basketball-net-swish { 20% { opacity: .7; } 100% { stroke-dashoffset: 0; opacity: .8; } }
-@media (max-width: 640px) { .about-basketball-copy { grid-template-columns: minmax(0, 1fr) 7.5rem; gap: .5rem; } .about-basketball-motion { width: 7.5rem; height: 4rem; } }
+@media (max-width: 640px) { :is(.about-basketball-copy, .about-chess-copy) { grid-template-columns: minmax(0, 1fr) 7.5rem; gap: .5rem; } .about-chess-motion, .about-basketball-motion { width: 7.5rem; height: 4rem; } }
 @media (prefers-reduced-motion: reduce) {
   .about-basketball-motion, .about-basketball-motion * { animation: none !important; transition-duration: .01ms !important; }
   .about-basketball-motion, .about-basketball-motion--active { transform: none; }
   .about-basketball-motion--active .about-basketball-ball { transform: translate(96px, -17px) rotate(720deg); }
   .about-basketball-motion--active .about-basketball-shadow { transform: scaleX(.58); opacity: .28; }
   .about-basketball-motion--active .about-basketball-swish { stroke-dashoffset: 0; opacity: .7; }
+}
+
+.about-chess-motion svg {
+  display: block;
+  animation: about-chess-appear 240ms ease-out both;
+}
+.about-chess-motion svg .about-chess-slide {
+  /* Three files and three ranks in the board's projected coordinates. */
+  transform: translate(48px, -9px);
+  animation: about-chess-slide 720ms cubic-bezier(.42, 0, .24, 1) 520ms both;
+}
+.about-chess-lift { animation: about-chess-lift 1080ms ease-in-out 350ms both; }
+.about-chess-contact { animation: about-chess-contact 1080ms ease-in-out 350ms both; }
+.about-chess-pawn { opacity: 0; animation: about-chess-capture 205ms ease-in 890ms both; }
+.about-chess-start, .about-chess-end { opacity: 0; animation: about-chess-flash 560ms ease-in-out 160ms both; }
+.about-chess-end { animation-delay: 1240ms; }
+@keyframes about-chess-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes about-chess-slide { from { transform: translate(0, 0); } }
+@keyframes about-chess-lift {
+  0%, 100% { transform: translateY(0); }
+  23% { transform: translateY(-6px); }
+  53% { transform: translateY(-7px); }
+  76% { transform: translateY(-5px); animation-timing-function: ease-in; }
+  91% { transform: translateY(.45px); }
+}
+@keyframes about-chess-contact {
+  0%, 91%, 100% { opacity: 1; transform: scale(1); }
+  23%, 76% { opacity: .4; transform: scale(.76); }
+}
+@keyframes about-chess-capture {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(.7); }
+}
+@keyframes about-chess-flash { 0%, 100% { opacity: 0; } 40% { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) {
+  .about-chess-motion svg, .about-chess-motion svg * { animation: none !important; }
 }
