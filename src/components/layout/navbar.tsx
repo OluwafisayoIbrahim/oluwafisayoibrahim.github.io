@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { ExternalLink, Menu, X } from "lucide-react";
 import { navigation } from "@/config/navigation";
 
 export function Navbar() {
@@ -82,12 +82,13 @@ export function Navbar() {
             if (item.href.startsWith("https://")) {
               return (
                 <a
-                  className="nav-link"
+                  className="nav-link site-nav-external"
                   onClick={() => setOpen(false)}
                   href={item.href}
                   key={item.href}
                 >
                   {item.label}
+                  <ExternalLink size={14} aria-hidden="true" />
                 </a>
               );
             }
